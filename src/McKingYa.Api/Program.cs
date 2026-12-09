@@ -79,9 +79,9 @@ app.MapGet("/cadenas/{idCadena:int}/catalogo/buscar", async (int idCadena, strin
 });
 
 // ---------------- CATEGORÍAS ----------------
-app.MapPost("/cadenas/{idCadena:int}/categorias", async (int idCadena, Categoria categoria, ICategoriaRepositorio repo, ICadenaRepositorio cadenaRepo) =>
+app.MapPost("/cadenas/{idCadena:int}/categorias", async (int idCadena, Categoria categoria, ICategoriaRepositorio repo, ICatalogoRepositorio catalogoRepo) =>
 {
-    if (!await cadenaRepo.ExisteCadenaAsync(idCadena))
+    if (!await catalogoRepo.ExisteCadenaAsync(idCadena))
         return Results.NotFound("Cadena no existe");
     categoria.IdCadena = idCadena;
     var id = await repo.CrearAsync(categoria);
@@ -104,9 +104,9 @@ app.MapPut("/productos/{id:int}", async (int id, Producto producto, IProductoRep
 });
 
 // ---------------- COMBOS ----------------
-app.MapPost("/cadenas/{idCadena:int}/combos", async (int idCadena, Combo combo, IComboRepositorio repo, ICadenaRepositorio cadenaRepo) =>
+app.MapPost("/cadenas/{idCadena:int}/combos", async (int idCadena, Combo combo, IComboRepositorio repo, ICatalogoRepositorio catalogoRepo) =>
 {
-    if (!await cadenaRepo.ExisteCadenaAsync(idCadena))
+    if (!await catalogoRepo.ExisteCadenaAsync(idCadena))
         return Results.NotFound("Cadena no existe");
     combo.IdCadena = idCadena;
     var id = await repo.CrearAsync(combo);
