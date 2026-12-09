@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/home/et12alumno/Proyecto/McKingYa.Persistencia/McKingYa.Persistencia.csproj": {}
+    "/home/et12alumno/Proyecto/src/McKingYa.Persistencia/McKingYa.Persistencia.csproj": {}
   },
   "projects": {
-    "/home/et12alumno/Proyecto/McKingYa.Persistencia/McKingYa.Persistencia.csproj": {
+    "/home/et12alumno/Proyecto/src/McKingYa.Persistencia/McKingYa.Persistencia.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/et12alumno/Proyecto/McKingYa.Persistencia/McKingYa.Persistencia.csproj",
+        "projectUniqueName": "/home/et12alumno/Proyecto/src/McKingYa.Persistencia/McKingYa.Persistencia.csproj",
         "projectName": "McKingYa.Persistencia",
-        "projectPath": "/home/et12alumno/Proyecto/McKingYa.Persistencia/McKingYa.Persistencia.csproj",
+        "projectPath": "/home/et12alumno/Proyecto/src/McKingYa.Persistencia/McKingYa.Persistencia.csproj",
         "packagesPath": "/home/et12alumno/.nuget/packages/",
-        "outputPath": "/home/et12alumno/Proyecto/McKingYa.Persistencia/obj/",
+        "outputPath": "/home/et12alumno/Proyecto/src/McKingYa.Persistencia/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/home/et12alumno/.nuget/NuGet/NuGet.Config"
@@ -48,6 +48,10 @@
             "Dapper": {
               "target": "Package",
               "version": "[2.1.100, )"
+            },
+            "Microsoft.Extensions.Configuration.Abstractions": {
+              "target": "Package",
+              "version": "[11.0.1, )"
             },
             "MySqlConnector": {
               "target": "Package",

@@ -1,0 +1,16 @@
+/home/et12alumno/Proyecto/src/McKingYa.Servicios/bin/Debug/net10.0/McKingYa.Servicios.deps.json
+/home/et12alumno/Proyecto/src/McKingYa.Servicios/bin/Debug/net10.0/McKingYa.Servicios.dll
+/home/et12alumno/Proyecto/src/McKingYa.Servicios/bin/Debug/net10.0/McKingYa.Servicios.pdb
+/home/et12alumno/Proyecto/src/McKingYa.Servicios/bin/Debug/net10.0/McKingYa.Persistencia.dll
+/home/et12alumno/Proyecto/src/McKingYa.Servicios/bin/Debug/net10.0/McKingYa.Persistencia.pdb
+/home/et12alumno/Proyecto/src/McKingYa.Servicios/obj/Debug/net10.0/McKingYa.Servicios.csproj.AssemblyReference.cache
+/home/et12alumno/Proyecto/src/McKingYa.Servicios/obj/Debug/net10.0/McKingYa.Servicios.GeneratedMSBuildEditorConfig.editorconfig
+/home/et12alumno/Proyecto/src/McKingYa.Servicios/obj/Debug/net10.0/McKingYa.Servicios.AssemblyInfoInputs.cache
+/home/et12alumno/Proyecto/src/McKingYa.Servicios/obj/Debug/net10.0/McKingYa.Servicios.AssemblyInfo.cs
+/home/et12alumno/Proyecto/src/McKingYa.Servicios/obj/Debug/net10.0/McKingYa.Servicios.csproj.CoreCompileInputs.cache
+/home/et12alumno/Proyecto/src/McKingYa.Servicios/obj/Debug/net10.0/McKingYa.Servicios.sourcelink.json
+/home/et12alumno/Proyecto/src/McKingYa.Servicios/obj/Debug/net10.0/McKingYa.EF2A6C01.Up2Date
+/home/et12alumno/Proyecto/src/McKingYa.Servicios/obj/Debug/net10.0/McKingYa.Servicios.dll
+/home/et12alumno/Proyecto/src/McKingYa.Servicios/obj/Debug/net10.0/refint/McKingYa.Servicios.dll
+/home/et12alumno/Proyecto/src/McKingYa.Servicios/obj/Debug/net10.0/McKingYa.Servicios.pdb
+/home/et12alumno/Proyecto/src/McKingYa.Servicios/obj/Debug/net10.0/ref/McKingYa.Servicios.dll

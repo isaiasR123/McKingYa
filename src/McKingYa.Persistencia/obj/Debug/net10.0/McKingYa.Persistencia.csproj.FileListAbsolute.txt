@@ -1,0 +1,13 @@
+/home/et12alumno/Proyecto/src/McKingYa.Persistencia/obj/Debug/net10.0/McKingYa.Persistencia.csproj.AssemblyReference.cache
+/home/et12alumno/Proyecto/src/McKingYa.Persistencia/obj/Debug/net10.0/McKingYa.Persistencia.GeneratedMSBuildEditorConfig.editorconfig
+/home/et12alumno/Proyecto/src/McKingYa.Persistencia/obj/Debug/net10.0/McKingYa.Persistencia.AssemblyInfoInputs.cache
+/home/et12alumno/Proyecto/src/McKingYa.Persistencia/obj/Debug/net10.0/McKingYa.Persistencia.AssemblyInfo.cs
+/home/et12alumno/Proyecto/src/McKingYa.Persistencia/obj/Debug/net10.0/McKingYa.Persistencia.csproj.CoreCompileInputs.cache
+/home/et12alumno/Proyecto/src/McKingYa.Persistencia/obj/Debug/net10.0/McKingYa.Persistencia.sourcelink.json
+/home/et12alumno/Proyecto/src/McKingYa.Persistencia/bin/Debug/net10.0/McKingYa.Persistencia.deps.json
+/home/et12alumno/Proyecto/src/McKingYa.Persistencia/bin/Debug/net10.0/McKingYa.Persistencia.dll
+/home/et12alumno/Proyecto/src/McKingYa.Persistencia/bin/Debug/net10.0/McKingYa.Persistencia.pdb
+/home/et12alumno/Proyecto/src/McKingYa.Persistencia/obj/Debug/net10.0/McKingYa.Persistencia.dll
+/home/et12alumno/Proyecto/src/McKingYa.Persistencia/obj/Debug/net10.0/refint/McKingYa.Persistencia.dll
+/home/et12alumno/Proyecto/src/McKingYa.Persistencia/obj/Debug/net10.0/McKingYa.Persistencia.pdb
+/home/et12alumno/Proyecto/src/McKingYa.Persistencia/obj/Debug/net10.0/ref/McKingYa.Persistencia.dll
