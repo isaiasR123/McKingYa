@@ -1,6 +1,17 @@
+﻿using McKingYa.Persistencia.Conexion;
+using McKingYa.Persistencia.Interfaces;
+using McKingYa.Persistencia.Repositorios;
+
 var builder = WebApplication.CreateBuilder(args);
+
+// Registrar conexión y repositorios
+builder.Services.AddScoped<IConexionBD, ConexionBD>();
+builder.Services.AddScoped<IClienteRepositorio, ClienteRepositorio>();
+
 var app = builder.Build();
 
-app.MapGet("/", () => "Hello World!");
+app.UseHttpsRedirection();
+
+app.MapGet("/", () => "API McKingYa funcionando ✅");
 
 app.Run();

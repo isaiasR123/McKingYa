@@ -1,8 +1,20 @@
 {
   "version": 2,
-  "dgSpecHash": "xXMCFNkTeQg=",
+  "dgSpecHash": "eCLSxTeocGw=",
   "success": true,
-  "projectFilePath": "/home/et12alumno/Proyecto/McKingYa.Api/McKingYa.Api.csproj",
-  "expectedPackageFiles": [],
+  "projectFilePath": "/home/et12alumno/Proyecto/src/McKingYa.Api/McKingYa.Api.csproj",
+  "expectedPackageFiles": [
+    "/home/et12alumno/.nuget/packages/dapper/2.1.100/dapper.2.1.100.nupkg.sha512",
+    "/home/et12alumno/.nuget/packages/microsoft.aspnetcore.openapi/11.0.1/microsoft.aspnetcore.openapi.11.0.1.nupkg.sha512",
+    "/home/et12alumno/.nuget/packages/microsoft.extensions.apidescription.server/10.0.0/microsoft.extensions.apidescription.server.10.0.0.nupkg.sha512",
+    "/home/et12alumno/.nuget/packages/microsoft.extensions.configuration.abstractions/11.0.1/microsoft.extensions.configuration.abstractions.11.0.1.nupkg.sha512",
+    "/home/et12alumno/.nuget/packages/microsoft.extensions.primitives/11.0.1/microsoft.extensions.primitives.11.0.1.nupkg.sha512",
+    "/home/et12alumno/.nuget/packages/microsoft.openapi/3.11.0/microsoft.openapi.3.11.0.nupkg.sha512",
+    "/home/et12alumno/.nuget/packages/mysqlconnector/3.0.0/mysqlconnector.3.0.0.nupkg.sha512",
+    "/home/et12alumno/.nuget/packages/swashbuckle.aspnetcore/11.0.1/swashbuckle.aspnetcore.11.0.1.nupkg.sha512",
+    "/home/et12alumno/.nuget/packages/swashbuckle.aspnetcore.swagger/11.0.1/swashbuckle.aspnetcore.swagger.11.0.1.nupkg.sha512",
+    "/home/et12alumno/.nuget/packages/swashbuckle.aspnetcore.swaggergen/11.0.1/swashbuckle.aspnetcore.swaggergen.11.0.1.nupkg.sha512",
+    "/home/et12alumno/.nuget/packages/swashbuckle.aspnetcore.swaggerui/11.0.1/swashbuckle.aspnetcore.swaggerui.11.0.1.nupkg.sha512"
+  ],
   "logs": []
 }
