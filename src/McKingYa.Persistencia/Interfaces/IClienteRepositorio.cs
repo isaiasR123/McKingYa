@@ -1,4 +1,5 @@
-namespace McKingYa.Persistencia.Interfaces;
+using McKingYa.Persistencia.Modelos;
+
 
 public interface IClienteRepositorio
 {

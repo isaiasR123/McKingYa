@@ -1,4 +1,4 @@
-using McKingYa.Servicios.Modelos;
+using McKingYa.Persistencia.Modelos;
 
 namespace McKingYa.Persistencia.Interfaces;
 

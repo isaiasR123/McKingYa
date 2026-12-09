@@ -1,7 +1,7 @@
 using Dapper;
 using McKingYa.Persistencia.Conexion;
 using McKingYa.Persistencia.Interfaces;
-using McKingYa.Servicios.Modelos;
+using McKingYa.Persistencia.Modelos;
 
 namespace McKingYa.Persistencia.Repositorios;
 
