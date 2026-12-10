@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "eCLSxTeocGw=",
+  "dgSpecHash": "R8AdAkBwzas=",
   "success": true,
-  "projectFilePath": "/home/et12alumno/Proyecto/src/McKingYa.Api/McKingYa.Api.csproj",
+  "projectFilePath": "/home/et12alumno/isaias/McKingYa/src/McKingYa.Api/McKingYa.Api.csproj",
   "expectedPackageFiles": [
     "/home/et12alumno/.nuget/packages/dapper/2.1.100/dapper.2.1.100.nupkg.sha512",
     "/home/et12alumno/.nuget/packages/microsoft.aspnetcore.openapi/11.0.1/microsoft.aspnetcore.openapi.11.0.1.nupkg.sha512",

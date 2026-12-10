@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("McKingYa.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e168bc176bf2dc4d77984f0d701627ee82d2c760")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8bd8e3546c00e29504464ea6b826fee75fc844e3")]
 [assembly: System.Reflection.AssemblyProductAttribute("McKingYa.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("McKingYa.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/home/et12alumno/Proyecto/src/McKingYa.Api/McKingYa.Api.csproj": {}
+    "/home/et12alumno/isaias/McKingYa/src/McKingYa.Api/McKingYa.Api.csproj": {}
   },
   "projects": {
-    "/home/et12alumno/Proyecto/src/McKingYa.Api/McKingYa.Api.csproj": {
+    "/home/et12alumno/isaias/McKingYa/src/McKingYa.Api/McKingYa.Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/et12alumno/Proyecto/src/McKingYa.Api/McKingYa.Api.csproj",
+        "projectUniqueName": "/home/et12alumno/isaias/McKingYa/src/McKingYa.Api/McKingYa.Api.csproj",
         "projectName": "McKingYa.Api",
-        "projectPath": "/home/et12alumno/Proyecto/src/McKingYa.Api/McKingYa.Api.csproj",
+        "projectPath": "/home/et12alumno/isaias/McKingYa/src/McKingYa.Api/McKingYa.Api.csproj",
         "packagesPath": "/home/et12alumno/.nuget/packages/",
-        "outputPath": "/home/et12alumno/Proyecto/src/McKingYa.Api/obj/",
+        "outputPath": "/home/et12alumno/isaias/McKingYa/src/McKingYa.Api/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/home/et12alumno/.nuget/NuGet/NuGet.Config"
@@ -27,8 +27,8 @@
           "net10.0": {
             "targetAlias": "net10.0",
             "projectReferences": {
-              "/home/et12alumno/Proyecto/src/McKingYa.Servicios/McKingYa.Servicios.csproj": {
-                "projectPath": "/home/et12alumno/Proyecto/src/McKingYa.Servicios/McKingYa.Servicios.csproj"
+              "/home/et12alumno/isaias/McKingYa/src/McKingYa.Servicios/McKingYa.Servicios.csproj": {
+                "projectPath": "/home/et12alumno/isaias/McKingYa/src/McKingYa.Servicios/McKingYa.Servicios.csproj"
               }
             }
           }
@@ -495,14 +495,14 @@
         }
       }
     },
-    "/home/et12alumno/Proyecto/src/McKingYa.Persistencia/McKingYa.Persistencia.csproj": {
+    "/home/et12alumno/isaias/McKingYa/src/McKingYa.Persistencia/McKingYa.Persistencia.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/et12alumno/Proyecto/src/McKingYa.Persistencia/McKingYa.Persistencia.csproj",
+        "projectUniqueName": "/home/et12alumno/isaias/McKingYa/src/McKingYa.Persistencia/McKingYa.Persistencia.csproj",
         "projectName": "McKingYa.Persistencia",
-        "projectPath": "/home/et12alumno/Proyecto/src/McKingYa.Persistencia/McKingYa.Persistencia.csproj",
+        "projectPath": "/home/et12alumno/isaias/McKingYa/src/McKingYa.Persistencia/McKingYa.Persistencia.csproj",
         "packagesPath": "/home/et12alumno/.nuget/packages/",
-        "outputPath": "/home/et12alumno/Proyecto/src/McKingYa.Persistencia/obj/",
+        "outputPath": "/home/et12alumno/isaias/McKingYa/src/McKingYa.Persistencia/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/home/et12alumno/.nuget/NuGet/NuGet.Config"
@@ -843,14 +843,14 @@
         }
       }
     },
-    "/home/et12alumno/Proyecto/src/McKingYa.Servicios/McKingYa.Servicios.csproj": {
+    "/home/et12alumno/isaias/McKingYa/src/McKingYa.Servicios/McKingYa.Servicios.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/et12alumno/Proyecto/src/McKingYa.Servicios/McKingYa.Servicios.csproj",
+        "projectUniqueName": "/home/et12alumno/isaias/McKingYa/src/McKingYa.Servicios/McKingYa.Servicios.csproj",
         "projectName": "McKingYa.Servicios",
-        "projectPath": "/home/et12alumno/Proyecto/src/McKingYa.Servicios/McKingYa.Servicios.csproj",
+        "projectPath": "/home/et12alumno/isaias/McKingYa/src/McKingYa.Servicios/McKingYa.Servicios.csproj",
         "packagesPath": "/home/et12alumno/.nuget/packages/",
-        "outputPath": "/home/et12alumno/Proyecto/src/McKingYa.Servicios/obj/",
+        "outputPath": "/home/et12alumno/isaias/McKingYa/src/McKingYa.Servicios/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/home/et12alumno/.nuget/NuGet/NuGet.Config"
@@ -866,8 +866,8 @@
           "net10.0": {
             "targetAlias": "net10.0",
             "projectReferences": {
-              "/home/et12alumno/Proyecto/src/McKingYa.Persistencia/McKingYa.Persistencia.csproj": {
-                "projectPath": "/home/et12alumno/Proyecto/src/McKingYa.Persistencia/McKingYa.Persistencia.csproj"
+              "/home/et12alumno/isaias/McKingYa/src/McKingYa.Persistencia/McKingYa.Persistencia.csproj": {
+                "projectPath": "/home/et12alumno/isaias/McKingYa/src/McKingYa.Persistencia/McKingYa.Persistencia.csproj"
               }
             }
           }
