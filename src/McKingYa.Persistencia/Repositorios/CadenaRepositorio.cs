@@ -8,53 +8,39 @@ namespace McKingYa.Persistencia.Repositorios;
 public class CadenaRepositorio : ICadenaRepositorio
 {
     private readonly IConexionBD _conexion;
+    public CadenaRepositorio(IConexionBD conexion) => _conexion = conexion;
 
-    public CadenaRepositorio(IConexionBD conexion)
-    {
-        _conexion = conexion;
-    }
-
-    public async Task<List<Cadena>> ListarActivasAsync()
+    public List<Cadena> ListarActivas()
     {
         using var conn = _conexion.ObtenerConexion();
-        var cadenas = await conn.QueryAsync<Cadena>(
-            "SELECT id_cadena AS IdCadena, nombre AS Nombre, activo AS Activo " +
-            "FROM CADENAS WHERE activo = 1 ORDER BY nombre");
-        return cadenas.ToList();
+        return conn.Query<Cadena>("SELECT * FROM cadenas WHERE activo = 1").ToList();
     }
 
-    public async Task<List<Cadena>> ListarTodasAsync()
+    public List<Cadena> ListarTodas()
     {
         using var conn = _conexion.ObtenerConexion();
-        var cadenas = await conn.QueryAsync<Cadena>(
-            "SELECT id_cadena AS IdCadena, nombre AS Nombre, activo AS Activo " +
-            "FROM CADENAS ORDER BY nombre");
-        return cadenas.ToList();
+        return conn.Query<Cadena>("SELECT * FROM cadenas").ToList();
     }
 
-    public async Task<Cadena?> ObtenerPorIdAsync(int idCadena)
+    public Cadena? ObtenerPorId(int idCadena)
     {
         using var conn = _conexion.ObtenerConexion();
-        return await conn.QueryFirstOrDefaultAsync<Cadena>(
-            "SELECT id_cadena AS IdCadena, nombre AS Nombre, activo AS Activo " +
-            "FROM CADENAS WHERE id_cadena = @Id",
-            new { Id = idCadena });
+        return conn.QueryFirstOrDefault<Cadena>("SELECT * FROM cadenas WHERE id = @id", new { id = idCadena });
     }
 
-    public async Task<int> CrearAsync(Cadena cadena)
+    public int Crear(Cadena cadena)
     {
         using var conn = _conexion.ObtenerConexion();
-        var sql = "INSERT INTO CADENAS (nombre, activo) VALUES (@Nombre, @Activo); " +
-                  "SELECT LAST_INSERT_ID();";
-        return await conn.ExecuteScalarAsync<int>(sql, cadena);
+        const string sql = "INSERT INTO cadenas (nombre, activo) VALUES (@nombre, @activo); SELECT LAST_INSERT_ID();";
+        return conn.ExecuteScalar<int>(sql, new { nombre = cadena.Nombre, activo = cadena.Activo });
     }
 
-    public async Task<bool> EditarAsync(int idCadena, string nuevoNombre, bool nuevaActivo)
+    public bool Editar(int idCadena, string nombre, bool activo)
     {
-        using var conn = _conexion.ObtenerConexion();
-        var filas = await conn.ExecuteAsync(
-            "UPDATE CADENAS SET nombre = @Nombre, activo = @Activo WHERE id_cadena = @Id",
-            new { Nombre = nuevoNombre, Activo = nuevaActivo, Id = idCadena });
-        return filas > 0;
+       using var conn = _conexion.ObtenerConexion();
+    const string sql = "UPDATE cadenas SET nombre = @nombre, activo = @activo WHERE id = @id";
+    var filasAfectadas = conn.Execute(sql, new { id = idCadena, nombre, activo });
+    return filasAfectadas > 0;
     }
+    
 }

@@ -1,7 +1,9 @@
 ﻿using McKingYa.Persistencia.Conexion;
 using McKingYa.Persistencia.Interfaces;
-using McKingYa.Persistencia.Modelos;
 using McKingYa.Persistencia.Repositorios;
+using McKingYa.Persistencia.Modelos;  // ✅ ESTA ES LA QUE FALTABA
+using McKingYa.Servicios;
+using McKingYa.Servicios.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,15 +11,13 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddScoped<IConexionBD, ConexionBD>();
 
 // Repositorios
-builder.Services.AddScoped<IClienteRepositorio, ClienteRepositorio>();
 builder.Services.AddScoped<ICadenaRepositorio, CadenaRepositorio>();
 builder.Services.AddScoped<ICatalogoRepositorio, CatalogoRepositorio>();
-builder.Services.AddScoped<ICategoriaRepositorio, CategoriaRepositorio>();
-builder.Services.AddScoped<IProductoRepositorio, ProductoRepositorio>();
-builder.Services.AddScoped<IComboRepositorio, ComboRepositorio>();
-builder.Services.AddScoped<IPedidoRepositorio, PedidoRepositorio>();
 
-// Swagger
+// ✅ SERVICIOS
+builder.Services.AddScoped<ICadenaServicio, CadenaServicio>();
+builder.Services.AddScoped<ICatalogoServicio, CatalogoServicio>();
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -31,114 +31,93 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-// ============== ENDPOINTS COMPLETOS ==============
-
-// Inicio
 app.MapGet("/", () => "API McKingYa funcionando ✅");
 
-// ---------------- CADENAS ----------------
-app.MapGet("/cadenas/activas", async (ICadenaRepositorio repo) => 
-    await repo.ListarActivasAsync());
-
-app.MapGet("/cadenas", async (ICadenaRepositorio repo) => 
-    await repo.ListarTodasAsync());
-
-app.MapGet("/cadenas/{id:int}", async (int id, ICadenaRepositorio repo) =>
+// ✅ 01 — GET /api/cadenas
+app.MapGet("/api/cadenas", (ICadenaServicio servicio) =>
 {
-    var cadena = await repo.ObtenerPorIdAsync(id);
-    return cadena is not null ? Results.Ok(cadena) : Results.NotFound("Cadena no encontrada");
-});
+    return Results.Ok(servicio.ListarActivas());
+})
+.WithName("CadenasActivas");
 
-app.MapPost("/cadenas", async (Cadena cadena, ICadenaRepositorio repo) =>
+// ✅ 02 — GET /api/cadenas/{id}/catalogo
+app.MapGet("/api/cadenas/{idCadena:int}/catalogo", (int idCadena, ICatalogoServicio servicio, string? busqueda, int? idCategoria) =>
 {
-    var id = await repo.CrearAsync(cadena);
-    return Results.Created($"/cadenas/{id}", new { Id = id, Mensaje = "Cadena creada correctamente" });
-});
+    try
+    {
+        var items = servicio.ObtenerPorCadena(idCadena, soloDisponibles: true);
 
-app.MapPut("/cadenas/{id:int}", async (int id, Cadena cadena, ICadenaRepositorio repo) =>
-{
-    var ok = await repo.EditarAsync(id, cadena.Nombre, cadena.Activo);
-    return ok ? Results.Ok("Cadena actualizada correctamente") : Results.NotFound("Cadena no encontrada");
-});
+        if (!string.IsNullOrWhiteSpace(busqueda))
+            items = items.Where(i => i.GetType().GetProperty("Nombre")?.GetValue(i)?.ToString()?.Contains(busqueda, StringComparison.OrdinalIgnoreCase) == true).ToList();
 
-// ---------------- CATÁLOGO ----------------
-app.MapGet("/cadenas/{idCadena:int}/catalogo", async (int idCadena, ICatalogoRepositorio repo, bool soloDisponibles = true) =>
-{
-    if (!await repo.ExisteCadenaAsync(idCadena))
-        return Results.NotFound("Cadena no existe");
-    var items = await repo.ObtenerPorCadenaAsync(idCadena, soloDisponibles);
-    return Results.Ok(items);
-});
+        if (idCategoria.HasValue)
+            items = items.Where(i => i.GetType().GetProperty("IdCategoria")?.GetValue(i)?.Equals(idCategoria.Value) == true).ToList();
 
-app.MapGet("/cadenas/{idCadena:int}/catalogo/buscar", async (int idCadena, string texto, ICatalogoRepositorio repo) =>
-{
-    if (!await repo.ExisteCadenaAsync(idCadena))
-        return Results.NotFound("Cadena no existe");
-    var item = await repo.BuscarItemAsync(idCadena, texto);
-    return item is not null ? Results.Ok(item) : Results.NotFound("No se encontró el ítem");
-});
+        return Results.Ok(items);
+    }
+    catch (ArgumentException ex)
+    {
+        return Results.NotFound(new { mensaje = ex.Message });
+    }
+})
+.WithName("CatalogoCadena");
 
-// ---------------- CATEGORÍAS ----------------
-app.MapPost("/cadenas/{idCadena:int}/categorias", async (int idCadena, Categoria categoria, ICategoriaRepositorio repo, ICatalogoRepositorio catalogoRepo) =>
+// ✅ 03 — GET /api/admin/cadenas
+app.MapGet("/api/admin/cadenas", (ICadenaServicio servicio) =>
 {
-    if (!await catalogoRepo.ExisteCadenaAsync(idCadena))
-        return Results.NotFound("Cadena no existe");
-    categoria.IdCadena = idCadena;
-    var id = await repo.CrearAsync(categoria);
-    return Results.Created($"/categorias/{id}", new { Id = id, Mensaje = "Categoría creada correctamente" });
-});
+    return Results.Ok(servicio.ListarTodas());
+})
+.WithName("TodasLasCadenas");
 
-// ---------------- PRODUCTOS ----------------
-app.MapPost("/cadenas/{idCadena:int}/productos", async (int idCadena, Producto producto, IProductoRepositorio repo, ICatalogoRepositorio catalogoRepo) =>
+// ✅ 04 — POST /api/admin/cadenas
+app.MapPost("/api/admin/cadenas", (Cadena cadena, ICadenaServicio servicio) =>
 {
-    if (!await catalogoRepo.ExisteCadenaAsync(idCadena))
-        return Results.NotFound("Cadena no existe");
-    var id = await repo.CrearAsync(producto);
-    return Results.Created($"/productos/{id}", new { Id = id, Mensaje = "Producto creado correctamente" });
-});
+    try
+    {
+        var nuevoId = servicio.Crear(cadena);
+        return Results.Created($"/api/admin/cadenas/{nuevoId}", new { id = nuevoId, mensaje = "Cadena creada correctamente" });
+    }
+    catch (ArgumentException ex)
+    {
+        return Results.BadRequest(new { mensaje = ex.Message });
+    }
+})
+.Accepts<Cadena>("application/json")
+.WithName("CrearCadena");
 
-app.MapPut("/productos/{id:int}", async (int id, Producto producto, IProductoRepositorio repo) =>
+// ✅ 05 — PATCH /api/admin/cadenas/{id}
+app.MapPatch("/api/admin/cadenas/{idCadena:int}", (int idCadena, Cadena datos, ICadenaServicio servicio) =>
 {
-    var ok = await repo.EditarAsync(id, producto);
-    return ok ? Results.Ok("Producto actualizado correctamente") : Results.NotFound("Producto no encontrado");
-});
+    try
+    {
+        var resultado = servicio.Editar(idCadena, datos.Nombre, datos.Activo);
+        if (!resultado)
+            return Results.NotFound(new { mensaje = "No se encontró la cadena" });
 
-// ---------------- COMBOS ----------------
-app.MapPost("/cadenas/{idCadena:int}/combos", async (int idCadena, Combo combo, IComboRepositorio repo, ICatalogoRepositorio catalogoRepo) =>
-{
-    if (!await catalogoRepo.ExisteCadenaAsync(idCadena))
-        return Results.NotFound("Cadena no existe");
-    combo.IdCadena = idCadena;
-    var id = await repo.CrearAsync(combo);
-    return Results.Created($"/combos/{id}", new { Id = id, Mensaje = "Combo creado correctamente" });
-});
+        return Results.Ok(new { mensaje = "Cadena editada correctamente" });
+    }
+    catch (ArgumentException ex)
+    {
+        return Results.BadRequest(new { mensaje = ex.Message });
+    }
+})
+.Accepts<Cadena>("application/json")
+.WithName("EditarCadena");
 
-app.MapPut("/combos/{id:int}", async (int id, Combo combo, IComboRepositorio repo) =>
-{
-    var ok = await repo.EditarAsync(id, combo);
-    return ok ? Results.Ok("Combo actualizado correctamente") : Results.NotFound("Combo no encontrado");
-});
 
-// ---------------- CLIENTES ----------------
-app.MapGet("/clientes/{id:int}", async (int id, IClienteRepositorio repo) =>
+// ✅ 06 — GET /api/admin/cadenas/{id}/catalogo
+app.MapGet("/api/admin/cadenas/{idCadena:int}/catalogo", (int idCadena, ICatalogoServicio servicio) =>
 {
-    var cliente = await repo.ObtenerPorIdAsync(id);
-    return cliente is not null ? Results.Ok(cliente) : Results.NotFound("Cliente no encontrado");
-});
-
-// ---------------- PEDIDOS ----------------
-app.MapGet("/pedidos", async (int clienteId, IPedidoRepositorio repo) =>
-{
-    var pedidos = await repo.ListarPorClienteAsync(clienteId);
-    return Results.Ok(pedidos);
-});
-
-app.MapPost("/pedidos", async (Pedido pedido, IPedidoRepositorio pedidoRepo, IClienteRepositorio clienteRepo) =>
-{
-    if (!await clienteRepo.ExisteAsync(pedido.IdCliente))
-        return Results.BadRequest("Cliente no existe");
-    var resultado = await pedidoRepo.RegistrarPedidoAsync(pedido);
-    return Results.Created($"/pedidos/{resultado.NroPedido}", new { NroPedido = resultado.NroPedido, Mensaje = resultado.Mensaje });
-});
+    try
+    {
+        var items = servicio.ObtenerPorCadena(idCadena, soloDisponibles: false);
+        return Results.Ok(items);
+    }
+    catch (ArgumentException ex)
+    {
+        return Results.NotFound(new { mensaje = ex.Message });
+    }
+})
+.WithName("CatalogoAdmin");
 
 app.Run();

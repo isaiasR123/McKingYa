@@ -4,6 +4,6 @@ namespace McKingYa.Persistencia.Interfaces;
 
 public interface IClienteRepositorio
 {
-    Task<bool> ExisteAsync(int idCliente);
-    Task<Cliente?> ObtenerPorIdAsync(int idCliente);
+    bool Existe(int idCliente);
+    Cliente? ObtenerPorId(int idCliente);
 }

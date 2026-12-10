@@ -4,7 +4,7 @@ namespace McKingYa.Persistencia.Interfaces;
 
 public interface ICatalogoRepositorio
 {
-    Task<List<object>> ObtenerPorCadenaAsync(int idCadena, bool soloDisponibles = true);
-    Task<object?> BuscarItemAsync(int idCadena, string textoBusqueda);
-    Task<bool> ExisteCadenaAsync(int idCadena);
+    List<object> ObtenerPorCadena(int idCadena, bool soloDisponibles = true);
+    object? BuscarItem(int idCadena, string textoBusqueda);
+    bool ExisteCadena(int idCadena);
 }
