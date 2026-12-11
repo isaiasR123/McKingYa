@@ -1,6 +1,3 @@
-¡Claro que sí! 😊 Te lo armo completo y profesional:
-
----
 
 ## 📄 README.md
 

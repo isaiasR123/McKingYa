@@ -1,3 +1,4 @@
+using McKingYa.Api.Dtos;
 using McKingYa.Persistencia.Interfaces;
 using McKingYa.Persistencia.Modelos;
 using McKingYa.Servicios.Interfaces;
@@ -6,44 +7,67 @@ namespace McKingYa.Servicios;
 
 public class CadenaServicio : ICadenaServicio
 {
-    private readonly ICadenaRepositorio _cadenaRepositorio;
+private readonly ICadenaRepositorio _cadenaRepositorio;
 
-    public CadenaServicio(ICadenaRepositorio cadenaRepositorio)
+public CadenaServicio(ICadenaRepositorio cadenaRepositorio)
     {
         _cadenaRepositorio = cadenaRepositorio;
     }
 
-    public List<Cadena> ListarActivas()
+public List<CadenaDto> ListarActivas()
     {
-        return _cadenaRepositorio.ListarActivas();
+        var entidades = _cadenaRepositorio.ListarActivas();
+        return entidades.Select(e => new CadenaDto
+        {
+            IdCadena = e.IdCadena,
+            Nombre = e.Nombre,
+            Activo = e.Activo
+        }).ToList();
     }
 
-    public List<Cadena> ListarTodas()
+public List<CadenaDto> ListarTodas()
     {
-        return _cadenaRepositorio.ListarTodas();
+        var entidades = _cadenaRepositorio.ListarTodas();
+        return entidades.Select(e => new CadenaDto
+        {
+            IdCadena = e.IdCadena,
+            Nombre = e.Nombre,
+            Activo = e.Activo
+        }).ToList();
     }
 
-    public Cadena? ObtenerPorId(int idCadena)
+public CadenaDto? ObtenerPorId(int idCadena)
     {
-        return _cadenaRepositorio.ObtenerPorId(idCadena);
+        var entidad = _cadenaRepositorio.ObtenerPorId(idCadena);
+        if (entidad == null) return null;
+        
+        return new CadenaDto
+        {
+            IdCadena = entidad.IdCadena,
+            Nombre = entidad.Nombre,
+            Activo = entidad.Activo
+        };
     }
 
-    // ✅ Crear y Editar los dejamos para más adelante
-    
-    public int Crear(Cadena cadena)
+public int Crear(CadenaCrearDto dto)
 {
-    if (string.IsNullOrWhiteSpace(cadena.Nombre))
+    if (string.IsNullOrWhiteSpace(dto.Nombre))
         throw new ArgumentException("El nombre de la cadena no puede estar vacío");
 
-    return _cadenaRepositorio.Crear(cadena);
+    var entidad = new Cadena
+    {
+        Nombre = dto.Nombre,
+        Activo = dto.Activo
+    };
+
+    return _cadenaRepositorio.Crear(entidad);
 }
 
-
-    public bool Editar(int idCadena, string nombre, bool activo)
+public bool Editar(int idCadena, CadenaEditarDto dto)
     {
-       if (string.IsNullOrWhiteSpace(nombre))
-        throw new ArgumentException("El nombre no puede estar vacío");
+        if (string.IsNullOrWhiteSpace(dto.Nombre))
+            throw new ArgumentException("El nombre no puede estar vacío");
 
-    return _cadenaRepositorio.Editar(idCadena, nombre, activo);
+        return _cadenaRepositorio.Editar(idCadena, dto.Nombre, dto.Activo);
     }
 }

@@ -1,12 +1,12 @@
-using McKingYa.Persistencia.Modelos;
+using McKingYa.Api.Dtos;
 
 namespace McKingYa.Servicios.Interfaces;
 
 public interface ICadenaServicio
 {
-    List<Cadena> ListarActivas();
-    List<Cadena> ListarTodas();
-    Cadena? ObtenerPorId(int idCadena);
-    int Crear(Cadena cadena);
-    bool Editar(int idCadena, string nombre, bool activo);
+    List<CadenaDto> ListarActivas();
+    List<CadenaDto> ListarTodas();
+    CadenaDto? ObtenerPorId(int idCadena);
+    int Crear(CadenaCrearDto cadena);
+    bool Editar(int idCadena, CadenaEditarDto cadena);
 }

@@ -1,9 +1,9 @@
-using McKingYa.Persistencia.Modelos;
+using McKingYa.Api.Dtos;
 
 namespace McKingYa.Servicios.Interfaces;
 
 public interface IProductoServicio
 {
-    int Crear(Producto producto);
-    bool Editar(int idProducto, string nombre, decimal precio, bool disponible);
+    int Crear(ProductoCrearDto dto);
+    bool Editar(int idProducto, ProductoEditarDto dto);
 }

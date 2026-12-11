@@ -1,9 +1,9 @@
-using McKingYa.Persistencia.Modelos;
+using McKingYa.Api.Dtos;
 
 namespace McKingYa.Servicios.Interfaces;
 
 public interface ICategoriaServicio
 {
-    int Crear(Categoria categoria);
-    bool Editar(int idCategoria, string nombre);
+    int Crear(CategoriaCrearDto dto);
+    bool Editar(int idCategoria, CategoriaEditarDto dto);
 }

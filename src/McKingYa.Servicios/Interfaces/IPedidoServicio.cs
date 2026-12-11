@@ -1,11 +1,11 @@
-using McKingYa.Persistencia.Modelos;
+using McKingYa.Api.Dtos;
 
 namespace McKingYa.Servicios.Interfaces;
 
 public interface IPedidoServicio
 {
-    decimal VistaPrevia(List<PedidoLinea> lineas);
-    int Registrar(Pedido pedido, List<PedidoLinea> lineas);
-    List<Pedido> ListarPedidosCliente(int idCliente);
-    Pedido? ObtenerPedido(int idPedido);
+    PedidoVistaPreviaDto VistaPrevia(PedidoCrearDto dto);
+    int Registrar(PedidoCrearDto dto);
+    List<PedidoHistorialDto> ListarPedidosCliente(int idCliente);
+    PedidoDetalleDto? ObtenerPedido(int idPedido);
 }

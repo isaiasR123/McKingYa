@@ -1,13 +1,14 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <ItemGroup>
-    <ProjectReference Include="..\McKingYa.Persistencia\McKingYa.Persistencia.csproj" />
-  </ItemGroup>
-
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\McKingYa.Persistencia\McKingYa.Persistencia.csproj" />
+    <ProjectReference Include="..\McKingYa.Dtos\McKingYa.Dtos.csproj" />  ✅ PONÉ ESTA
+  </ItemGroup>
 
 </Project>

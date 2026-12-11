@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/McKingYa.Api/McKingYa.Api.csproj" />
+    <Project Path="src/McKingYa.Persistencia/McKingYa.Persistencia.csproj" />
+    <Project Path="src/McKingYa.Servicios/McKingYa.Servicios.csproj" />
+  </Folder>
+</Solution>
