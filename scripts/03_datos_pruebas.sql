@@ -2,7 +2,7 @@
 -- SCRIPT DE DATOS DE PRUEBA
 -- ==========================================
 
-USE mckingya_db;
+USE 5to_mckingya_db;
 
 -- Cadenas
 INSERT INTO CADENAS (nombre, activo) VALUES 

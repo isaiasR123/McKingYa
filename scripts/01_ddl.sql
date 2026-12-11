@@ -2,8 +2,8 @@
 -- SCRIPT DE ESTRUCTURA DE BASE DE DATOS (DDL)
 -- ==========================================
 
-CREATE DATABASE IF NOT EXISTS mckingya_db;
-USE mckingya_db;
+CREATE DATABASE IF NOT EXISTS 5to_mckingya_db;
+USE 5to_mckingya_db;
 
 -- Tabla CADENAS
 CREATE TABLE IF NOT EXISTS CADENAS (

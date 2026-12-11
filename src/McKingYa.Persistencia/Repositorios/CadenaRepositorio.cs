@@ -7,40 +7,39 @@ namespace McKingYa.Persistencia.Repositorios;
 
 public class CadenaRepositorio : ICadenaRepositorio
 {
-    private readonly IConexionBD _conexion;
-    public CadenaRepositorio(IConexionBD conexion) => _conexion = conexion;
+private readonly IConexionBD _conexion;
+public CadenaRepositorio(IConexionBD conexion) => _conexion = conexion;
 
-    public List<Cadena> ListarActivas()
+public List<Cadena> ListarActivas()
     {
-        using var conn = _conexion.ObtenerConexion();
-        return conn.Query<Cadena>("SELECT * FROM cadenas WHERE activo = 1").ToList();
+using var conn = _conexion.ObtenerConexion();
+return conn.Query<Cadena>("SELECT id_cadena AS idCadena, nombre, activo FROM CADENAS WHERE activo = 1").ToList();
     }
 
-    public List<Cadena> ListarTodas()
+public List<Cadena> ListarTodas()
     {
-        using var conn = _conexion.ObtenerConexion();
-        return conn.Query<Cadena>("SELECT * FROM cadenas").ToList();
+using var conn = _conexion.ObtenerConexion();
+return conn.Query<Cadena>("SELECT id_cadena AS idCadena, nombre, activo FROM CADENAS").ToList();
     }
 
-    public Cadena? ObtenerPorId(int idCadena)
+public Cadena? ObtenerPorId(int idCadena)
     {
-        using var conn = _conexion.ObtenerConexion();
-        return conn.QueryFirstOrDefault<Cadena>("SELECT * FROM cadenas WHERE id = @id", new { id = idCadena });
+using var conn = _conexion.ObtenerConexion();
+return conn.QueryFirstOrDefault<Cadena>("SELECT id_cadena AS idCadena, nombre, activo FROM CADENAS WHERE id_cadena = @id", new { id = idCadena });
     }
 
-    public int Crear(Cadena cadena)
+public int Crear(Cadena cadena)
     {
-        using var conn = _conexion.ObtenerConexion();
-        const string sql = "INSERT INTO cadenas (nombre, activo) VALUES (@nombre, @activo); SELECT LAST_INSERT_ID();";
-        return conn.ExecuteScalar<int>(sql, new { nombre = cadena.Nombre, activo = cadena.Activo });
+using var conn = _conexion.ObtenerConexion();
+const string sql = "INSERT INTO CADENAS (nombre, activo) VALUES (@nombre, @activo); SELECT LAST_INSERT_ID();";
+return conn.ExecuteScalar<int>(sql, new { nombre = cadena.Nombre, activo = cadena.Activo });
     }
 
-    public bool Editar(int idCadena, string nombre, bool activo)
+public bool Editar(int idCadena, string nombre, bool activo)
     {
-       using var conn = _conexion.ObtenerConexion();
-    const string sql = "UPDATE cadenas SET nombre = @nombre, activo = @activo WHERE id = @id";
-    var filasAfectadas = conn.Execute(sql, new { id = idCadena, nombre, activo });
-    return filasAfectadas > 0;
+using var conn = _conexion.ObtenerConexion();
+const string sql = "UPDATE CADENAS SET nombre = @nombre, activo = @activo WHERE id_cadena = @id";
+var filasAfectadas = conn.Execute(sql, new { id = idCadena, nombre, activo });
+return filasAfectadas > 0;
     }
-    
 }

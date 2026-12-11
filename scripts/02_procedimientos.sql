@@ -2,7 +2,7 @@
 -- SCRIPT DE PROCEDIMIENTOS ALMACENADOS
 -- ==========================================
 
-USE mckingya_db;
+USE 5to_mckingya_db;
 
 -- 1. Registrar un nuevo pedido completo
 DROP PROCEDURE IF EXISTS sp_RegistrarPedido;
