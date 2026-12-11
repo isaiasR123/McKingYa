@@ -4,6 +4,7 @@ using McKingYa.Persistencia.Repositorios;
 using McKingYa.Persistencia.Modelos;
 using McKingYa.Servicios;
 using McKingYa.Servicios.Interfaces;
+using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -216,11 +217,11 @@ app.MapPost("/api/pedidos/vista-previa", (List<PedidoLinea> lineas, IPedidoServi
 .WithName("VistaPreviaPedido");
 
 // ✅ 12 — POST /api/pedidos
-app.MapPost("/api/pedidos", (Pedido pedido, List<PedidoLinea> lineas, IPedidoServicio servicio) =>
+app.MapPost("/api/pedidos", ([FromBody] PedidoCrearRequest solicitud, IPedidoServicio servicio) =>
 {
     try
     {
-        var nuevoId = servicio.Registrar(pedido, lineas);
+        var nuevoId = servicio.Registrar(solicitud.Pedido, solicitud.Lineas);
         return Results.Created($"/api/pedidos/{nuevoId}", new { id = nuevoId, mensaje = "Pedido registrado correctamente" });
     }
     catch (ArgumentException ex)
@@ -229,6 +230,7 @@ app.MapPost("/api/pedidos", (Pedido pedido, List<PedidoLinea> lineas, IPedidoSer
     }
 })
 .WithName("RegistrarPedido");
+
 
 // ✅ 13 — GET /api/pedidos
 app.MapGet("/api/pedidos", (int idCliente, IPedidoServicio servicio) =>
